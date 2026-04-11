@@ -5,30 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hardcore 1.21.11 | El Diario de los 3</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { 
-            background-color: #0a0a0a; 
-            color: #e5e7eb; 
-            font-family: 'Inter', sans-serif;
-            background-image: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
-        }
-        .pixel-font { font-family: 'Press Start 2P', cursive; }
-        .border-hardcore { border: 2px solid #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); }
-        .card-bg { background: rgba(23, 23, 23, 0.8); backdrop-filter: blur(8px); border: 1px solid #333; }
-        code { font-family: 'Courier New', Courier, monospace; }
-        .hl-version { color: #fbbf24; font-weight: bold; } /* Amarillo para la versión */
-        .hl-path { color: #60a5fa; font-weight: bold; }    /* Azul para rutas/comandos */
-    </style>
+    body { 
+        background-color: #0a0a0a; 
+        color: #e5e7eb; 
+        font-family: 'Inter', sans-serif;
+        background-image: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+    }
+    .pixel-font { font-family: 'Press Start 2P', cursive; }
+    .border-hardcore { border: 2px solid #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.3); }
+    .card-bg { background: rgba(23, 23, 23, 0.8); backdrop-filter: blur(8px); border: 1px solid #333; }
+    code { font-family: 'Courier New', Courier, monospace; }
+    .hl-version { color: #fbbf24; font-weight: bold; }
+    .hl-path { color: #60a5fa; font-weight: bold; }
+    
+    /* Animación de rotación */
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .animate-spin-custom {
+        animation: spin 1s linear infinite;
+    }
+</style>
 </head>
 <body class="p-4 md:p-10">
 
     <header class="text-center mb-16">
         <h1 class="pixel-font text-2xl md:text-4xl text-red-600 mb-4 animate-pulse uppercase tracking-tighter">
-            Hardcore Survival 2026
+            Hardcore Survival
         </h1>
         <div class="inline-block bg-red-900/20 border border-red-900 text-red-500 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
-            Escape the Loop • Versión 1.21.11
+            Vida Única • Versión 1.21.11
         </div>
     </header>
 
@@ -48,12 +58,12 @@
                     </div>
                     <div class="card-bg p-6 rounded-xl text-center border border-gray-800 opacity-80">
                         <img src="https://mc-heads.net/avatar/Amigo1/100" class="mx-auto mb-4" alt="Jugador 2">
-                        <h3 class="font-bold text-lg text-gray-400">Amigo 1</h3>
+                        <h3 class="font-bold text-lg text-gray-400">Fanangelmar JR</h3>
                         <p class="text-xs text-gray-500 mt-1">ESPERANDO...</p>
                     </div>
                     <div class="card-bg p-6 rounded-xl text-center border border-gray-800 opacity-80">
                         <img src="https://mc-heads.net/avatar/Amigo2/100" class="mx-auto mb-4" alt="Jugador 3">
-                        <h3 class="font-bold text-lg text-gray-400">Amigo 2</h3>
+                        <h3 class="font-bold text-lg text-gray-400">El Roge</h3>
                         <p class="text-xs text-gray-500 mt-1">ESPERANDO...</p>
                     </div>
                 </div>
@@ -66,24 +76,36 @@
                 
                 <div class="space-y-4">
                     <div class="card-bg p-5 rounded-xl flex items-start gap-4 border-l-4 border-blue-600">
-                        <span class="bg-blue-600 text-white font-bold px-3 py-1 rounded">1</span>
+                        <div class="bg-blue-600 text-white p-2 rounded flex items-center justify-center">
+                            <i data-lucide="cpu" class="w-6 h-6"></i> </div>
                         <div>
-                            <h3 class="font-bold text-blue-400">En el launcher de Minecraft seleccionar Java Edition, ir a la pestaña instalaciones y seleccionar <span class="hl-version">fabric-loader-0.18.6-1.21.11</span></h3>
-                            <p class="text-sm text-gray-400">Descarga el instalador ¡Es muy importante seleccionar e iniciar el juego con esa versión!</p>
+                            <h3 class="font-bold text-blue-400 italic">En el launcher de Minecraft seleccionar Java Edition, ir a la pestaña instalaciones y seleccionar <span class="hl-version">fabric-loader-0.18.6-1.21.11</span></h3>
+                            <p class="text-sm text-gray-400 mt-1 italic">Descarga el instalador ¡Es muy importante seleccionar e iniciar el juego con esa versión!</p>
                         </div>
                     </div>
 
-                    <div class="card-bg p-5 rounded-xl flex flex-col md:flex-row items-center gap-4 border-l-4 border-green-600">
-                        <div class="flex items-start gap-4 flex-1">
-                            <span class="bg-green-600 text-white font-bold px-3 py-1 rounded">2</span>
-                            <div>
-                                <h3 class="font-bold text-green-400">Pack de Mods</h3>
-                                <p class="text-sm text-gray-400">Descarga el ZIP con los mods necesarios y con el pack de texturas. Presiona la <span class="hl-path">Tecla Windows + R</span> y escripe <span class="hl-path">%appdata%</span>. Pégalos en tu carpeta <span class="hl-path">/mods</span>. ¡No incluyas la carpeta shaderpacks dentro de la carpeta mods, busca la carpeta correspondiente y mueve el archivo .zip de shaders a la carpeta raíz con ese mismo nombre ! </p>
+                    <div class="card-bg p-5 rounded-xl flex flex-col gap-4 border-l-4 border-green-600">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-green-600 text-white p-2 rounded flex items-center justify-center">
+                                <i data-lucide="folder-archive" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold text-green-400 italic text-lg">Pack de Mods</h3>
+                                <p class="text-sm text-gray-400 italic">Descarga el ZIP con los mods necesarios y con el pack de texturas. Presiona la <span class="hl-path">Tecla Windows + R</span> y escripe <span class="hl-path">%appdata%</span>. Pégalos en tu carpeta <span class="hl-path">/mods</span>.</p>
+                                
+                                <div class="mt-4 bg-orange-900/20 border border-orange-800 p-3 rounded-lg flex items-center gap-3">
+                                    <i data-lucide="alert-triangle" class="text-orange-500 w-10 h-10"></i>
+                                    <p class="text-xs text-orange-200 font-bold italic leading-tight">
+                                        ¡No incluyas la carpeta shaderpacks dentro de la carpeta mods, busca la carpeta correspondiente y mueve el archivo .zip de shaders a la carpeta raíz con ese mismo nombre!
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                        <a href="https://docs.google.com/uc?export=download&id=13l_NrfExqDdyTyRSzrcgfDW-0MAEvgQY" class="w-full md:w-auto bg-green-700 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-bold text-center transition-all">
-                            DESCARGAR ZIP
-                        </a>
+                        
+                        <button id="download-btn" onclick="startDownload()" class="w-full bg-green-700 hover:bg-green-600 text-white px-6 py-4 rounded-lg font-bold text-center transition-all flex items-center justify-center gap-3 shadow-lg">
+                            <i data-lucide="download" id="dl-icon"></i>
+                            <span id="dl-text">DESCARGAR ZIP</span>
+                        </button>
                     </div>
 
                     <div class="card-bg p-5 rounded-xl border-l-4 border-purple-600">
@@ -103,26 +125,26 @@
         </div>
 
         <div class="space-y-8">
-            <div class="card-bg p-6 rounded-2xl border border-gray-800">
+            <div class="card-bg p-6 rounded-2xl border border-gray-800 text-sm">
                 <h2 class="pixel-font text-xs text-red-500 mb-6">Información Básica</h2>
                 <ul class="space-y-4">
                     <li class="flex justify-between border-b border-gray-800 pb-2">
-                        <span class="text-gray-500">Oportunidades para morir:</span>
+                        <span class="text-gray-500 italic">Cantidad de intentos:</span>
                         <span class="font-bold text-yellow-500">0</span>
                     </li>
                     <li class="flex justify-between border-b border-gray-800 pb-2">
-                        <span class="text-gray-500">Dificultad:</span>
+                        <span class="text-gray-500 italic">Dificultad:</span>
                         <span class="font-bold text-red-500 italic">HARDCORE</span>
                     </li>
-                    <li class="flex justify-between border-b border-gray-800 pb-2">
-                        <span class="text-gray-500">Jugadores:</span>
+                    <li class="flex flex-col border-b border-gray-800 pb-2">
+                        <span class="text-gray-500 italic">Jugadores:</span>
                         <span class="font-bold text-blue-400">Ogeid, Cabariel y el Fan del Mar xd</span>
                     </li>
                 </ul>
             </div>
 
             <div class="bg-red-950/20 border border-red-900/50 p-6 rounded-2xl">
-                <h2 class="pixel-font text-[10px] text-red-500 mb-4">LA REGLA DE ORO</h2>
+                <h2 class="pixel-font text-[10px] text-red-500 mb-4 tracking-widest uppercase">LA REGLA DE ORO</h2>
                 <p class="text-gray-400 text-sm italic leading-relaxed">
                     "Si uno cae, el mundo se reinicia. No hay segundas oportunidades en una misma run. Cuídense la espalda."
                 </p>
@@ -138,6 +160,39 @@
     </footer>
 
     <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        function startDownload() {
+    const btn = document.getElementById('download-btn');
+    const driveUrl = "https://docs.google.com/uc?export=download&id=13l_NrfExqDdyTyRSzrcgfDW-0MAEvgQY";
+
+    // 1. Guardar el estado original
+    const originalContent = btn.innerHTML;
+
+    // 2. Cambiar a estado "Cargando"
+    btn.classList.replace("bg-green-700", "bg-blue-700");
+    btn.disabled = true;
+    btn.innerHTML = `
+        <i data-lucide="refresh-cw" class="animate-spin-custom"></i>
+        <span>PREPARANDO DESCARGA...</span>
+    `;
+    lucide.createIcons(); // Forzar render de nuevo icono
+
+    // 3. Lanzar la descarga después de un breve delay
+    setTimeout(() => {
+        window.location.href = driveUrl;
+        
+        // 4. Volver al estado normal después de 3 segundos
+        setTimeout(() => {
+            btn.classList.replace("bg-blue-700", "bg-green-700");
+            btn.disabled = false;
+            btn.innerHTML = originalContent;
+            lucide.createIcons(); // Restaurar icono original
+        }, 3000);
+    }, 800);
+}
+
         function copyIP() {
             const ipText = document.getElementById('server-ip').innerText;
             const btn = document.getElementById('btn-copy');
@@ -155,4 +210,4 @@
         }
     </script>
 </body>
-</html>
+</html>functio
